@@ -10,8 +10,10 @@ workflows:
       node: 24
       xcode: 26.5
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.sinanmurad.sofrello
+        provisioning_profiles:
+          - sofrello_appstore
+        certificates:
+          - smd_dagitim
       vars:
         RELEASE: "1"
         RC_IOS_KEY: "appl_JewJBPJCHiXFKDNoitUOLGDuxBN"   # RevenueCat ACIK anahtari, uygulamanin icinde durur
