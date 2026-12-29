@@ -3,7 +3,7 @@ import {P,D,LEAVE,RULES,STORES} from './data.js';
 import {S} from './state.js';
 export const E=k=>P[k][1]*P[k][3],m=x=>'$'+x.toFixed(2);
 export const KS=Object.keys(P),N=KS.length,KI=Object.fromEntries(KS.map((k,i)=>[k,i])),DN=D.map(d=>Object.entries(d.need).map(([k,v])=>[KI[k],v/d.serves])),KINDS=['beef','bird','fish','pork','pasta','bean'];
-export function read(t){let f={},skip=[];for(const l of t.toUpperCase().split('\n')){const q=l.trim().match(/^(.*?)\s+\$?(\d{1,3}\.\d{2})\s*[A-Z]?$/);if(!q)continue;const h=RULES.find(r=>r[1].test(q[1]));if(h&&!f[h[0]])f[h[0]]={line:q[1],pr:+q[2]};else if(!h)skip.push(q[1])}
+export function read(t){let f={},skip=[];for(const l of t.toUpperCase().split('\n')){const q=l.trim().match(/^(.*?)\s+\$?(\d{0,3}\.\d{2})\s*[A-Z]?$/);if(!q)continue;const h=RULES.find(r=>r[1].test(q[1]));if(h&&!f[h[0]])f[h[0]]={line:q[1],pr:+q[2]};else if(!h)skip.push(q[1])}
  const ks=Object.keys(f);return ks.length?{f,skip,k:ks.reduce((a,k)=>a+f[k].pr,0)/ks.reduce((a,k)=>a+E(k),0)}:null}
 export const known=k=>S.own[k]||S.r&&S.r.f[k],price=k=>S.own[k]?S.own[k]*(P[k][5]?P[k][1]:1):S.r&&S.r.f[k]?S.r.f[k].pr:E(k)*(S.r?S.r.k:STORES[S.store]),wide=k=>P[k][4]=='U'?.3:S.r||S.store in{Walmart:1,"Trader Joe's":1}?.15:.25;
 export function needs(a){const n={};for(const i of a)for(const k in D[i].need)n[k]=(n[k]||0)+D[i].need[k]*S.p/D[i].serves;return n}

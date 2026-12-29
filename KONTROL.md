@@ -1,0 +1,11 @@
+# Sofrello yayin listesi
+- [x] Uygulama, 20 birim testi, ekran testleri
+- [x] Simge, acilis ekrani, gizlilik bildirimi
+- [x] Ozel depo, App ID, App Store kaydi (6853868881)
+- [x] Magaza metni ve 5 gorsel (store/)
+- [x] ABD marka kaydi taramasi: "sofrello" yok (30.12.2026). AB ve Turkiye bakilamadi.
+- [ ] Ilk gercek iPhone derlemesi (bedava dakika 1 Ocak)
+- [ ] RevenueCat uygulamasi + App Store satin alma anahtari (smd yukler), appl_ anahtari codemagic.yaml'a
+- [ ] Fis okuma sunucusu: Supabase projesi, GROQ_API_KEY, RC_SECRET_KEY; 20 fis testi bu modelle yeniden
+- [ ] NIH kullanim onayi; tarif s.119 ve s.121'deki 2 malzeme satiri
+- [ ] TestFlight'ta satin alma denemesi, sonra inceleme

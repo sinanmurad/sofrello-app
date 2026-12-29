@@ -23,3 +23,4 @@ test('kayit: yaz-oku ayni, bozuk kayit zarar vermez',()=>{set({b:90,p:3,store:'A
 test('abonelik durumu kayda yazilmaz ve kayittan acilamaz',()=>{set({});assert.doesNotMatch(dump(),/full/);load(JSON.stringify({v:1,full:true}),known);assert.equal(S.full,false)});
 test('silme',()=>{set({b:200,own:{rice:9}});wipe();assert.equal(S.b,75);assert.deepEqual(S.own,{})});
 test('kaynakta gizli anahtar yok',()=>{for(const f of fs.readdirSync('src'))assert.doesNotMatch(fs.readFileSync('src/'+f,'utf8'),/gsk_|sk_[a-z]|service_role|PRIVATE KEY/)});
+test('basinda sifir olmayan fiyat okunur',()=>{const r=read('GARLIC .68\nROMA TOMATO 0.98');assert.equal(r.f.garlic.pr,.68)});
