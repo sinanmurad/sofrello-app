@@ -1,0 +1,47 @@
+# Elle baslatilir (Codemagic dakikalari sinirli).
+workflows:
+  ios:
+    name: Sofrello iOS
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: Famira
+    environment:
+      node: 24
+      xcode: 26.5
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.sinanmurad.sofrello
+      vars:
+        RELEASE: "1"
+        RC_IOS_KEY: "BURAYA_RC"   # RevenueCat ACIK anahtari (appl_...), uygulamanin icinde durur
+    scripts:
+      - name: Paketler
+        script: npm ci
+      - name: Testler
+        script: npm test
+      - name: Uygulama dosyalari
+        script: npm run build && npx cap sync ios
+      - name: Imza
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Surum
+        script: |
+          cd ios/App
+          V=$(node -p "require('../../package.json').version")
+          sed -i '' "s/MARKETING_VERSION = [^;]*;/MARKETING_VERSION = $V;/; s/CURRENT_PROJECT_VERSION = [^;]*;/CURRENT_PROJECT_VERSION = $(($(date +%s)/60));/" App.xcodeproj/project.pbxproj
+      - name: Derleme
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+      - name: Sizinti kontrolu
+        script: |
+          set -e
+          IPA=$(ls build/ios/ipa/*.ipa | head -1); mkdir -p /tmp/ipa; unzip -q -o "$IPA" -d /tmp/ipa
+          if grep -rIlE 'gsk_[A-Za-z0-9]{20,}|sk_[A-Za-z0-9]{20,}|service_role|BEGIN (RSA |EC )?PRIVATE KEY' /tmp/ipa; then exit 1; fi
+          test -f /tmp/ipa/Payload/App.app/PrivacyInfo.xcprivacy
+          grep -q 'appl_' /tmp/ipa/Payload/App.app/public/app.js
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
