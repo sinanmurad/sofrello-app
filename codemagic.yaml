@@ -14,7 +14,7 @@ workflows:
         bundle_identifier: com.sinanmurad.sofrello
       vars:
         RELEASE: "1"
-        RC_IOS_KEY: "BURAYA_RC"   # RevenueCat ACIK anahtari (appl_...), uygulamanin icinde durur
+        RC_IOS_KEY: "appl_JewJBPJCHiXFKDNoitUOLGDuxBN"   # RevenueCat ACIK anahtari, uygulamanin icinde durur
     scripts:
       - name: Paketler
         script: npm ci

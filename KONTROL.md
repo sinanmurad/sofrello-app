@@ -5,7 +5,7 @@
 - [x] Magaza metni ve 5 gorsel (store/)
 - [x] ABD marka kaydi taramasi: "sofrello" yok (30.12.2026). AB ve Turkiye bakilamadi.
 - [ ] Ilk gercek iPhone derlemesi (bedava dakika 1 Ocak)
-- [ ] RevenueCat uygulamasi + App Store satin alma anahtari (smd yukler), appl_ anahtari codemagic.yaml'a
+- [x] RevenueCat projesi, uygulama ve acik anahtar; App Store aboneligi sofrello_monthly, 7,99 dolar, yalniz ABD
 - [ ] Fis okuma sunucusu: Supabase projesi, GROQ_API_KEY, RC_SECRET_KEY; 20 fis testi bu modelle yeniden
 - [ ] NIH kullanim onayi; tarif s.119 ve s.121'deki 2 malzeme satiri
 - [ ] TestFlight'ta satin alma denemesi, sonra inceleme
