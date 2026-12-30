@@ -18,8 +18,8 @@ for i,p in enumerate(J):pdf(f'{i+10:02}',p+'.pdf')
 A=subprocess.run(['git','-C','src/j','ls-tree','-r','HEAD','--name-only'],capture_output=True,text=True).stdout.split('\n')
 for p in A:
     n=p.split('/')[-1][:-4]
-    if '/us/' in p and p.endswith('.pdf') and n.split('_')[0].split('-')[0] in('cvs','walgreens','wholefoods','safeway') and p[:-4] not in J:pdf('y_'+n,p)
+    if '/us/' in p and p.endswith('.pdf') and n.split('_')[0].split('-')[0] in('cvs','walgreens','wholefoods','safeway') and '20211211' not in n and p[:-4] not in J:pdf('y_'+n,p)
 for p in subprocess.run(['git','-C','src/a','ls-tree','-r','HEAD','--name-only'],capture_output=True,text=True).stdout.split('\n'):
-    if p.lower().endswith(('.jpg','.png')) and 'receipts/' in p and p not in [x[1] for x in L]:
+    if p.lower().endswith(('.jpg','.png')) and p.startswith(M) and ('fredmeyer3.' in p or 'fredmeyer4.' in p or 'costco2' in p or 'unkown' in p) and p not in [x[1] for x in L]:
         try:say('y_ir_'+('m_' if p.startswith('M') else '')+p.split('/')[-1][:-4],g('a',p))
         except Exception as e:print(p,e)

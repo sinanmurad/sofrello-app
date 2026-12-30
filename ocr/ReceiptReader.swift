@@ -67,23 +67,15 @@ public enum ReceiptReader {
         }
     }
 
-    public static func read(_ input: CGImage) -> [[String: Any]] {
-        let cg = level(input), W = CGFloat(cg.width), H = CGFloat(cg.height)
-        let k0 = min(1, 2600 / max(W, H)), first = pieces(k0 < 1 ? resize(cg, k0) : cg, 0, 0, k0, true, true)
-        guard !first.isEmpty else { return [] }
-        let xs = first.map(\.x0).sorted(), xe = first.map(\.x1).sorted(), ys = first.map(\.y).sorted()
-        let hs = first.map(\.h).sorted(), lh = hs[hs.count / 2]
-        let x0 = max(0, xs[xs.count / 50] - 3 * lh), x1 = min(W, xe[xe.count - 1 - xe.count / 50] + 3 * lh)
-        let y0 = max(0, ys[0] - 3 * lh), y1 = min(H, ys[ys.count - 1] + 3 * lh)
-        let w = x1 - x0, tile = min(max(w * 0.9, lh * 14), lh * 26), step = tile * 0.7
-        // text about 45 px high reads best
-        let k = min(3, max(0.6, 45 / lh), 3000 / w)
-        var all: [Piece] = [], y = y0
+    static func tiles(_ cg: CGImage, _ box: CGRect, _ lh: CGFloat, _ px: CGFloat, _ start: CGFloat) -> [Piece] {
+        let w = box.width, tile = min(max(w * 0.9, lh * 14), lh * 26), step = tile * 0.7
+        let k = min(3, max(0.6, px / lh), 3000 / w)
+        var all: [Piece] = [], y = box.minY, n = 0
         while true {
-            let end = min(y1, y + tile), last = end >= y1 - 1
-            if let c = cg.cropping(to: CGRect(x: x0, y: y, width: w, height: end - y).integral) {
-                let r = CGRect(x: x0, y: y, width: w, height: end - y).integral
-                for p in pieces(resize(c, k), r.minX, r.minY, k, y <= y0, last) {
+            let end = min(box.maxY, y + (n == 0 ? tile * start : tile)), last = end >= box.maxY - 1
+            let r = CGRect(x: box.minX, y: y, width: w, height: end - y).integral
+            if let c = cg.cropping(to: r) {
+                for p in pieces(resize(c, k), r.minX, r.minY, k, n == 0, last) {
                     var add = true
                     for (i, q) in all.enumerated().reversed() where abs(q.y - p.y) < 0.55 * max(q.h, p.h) {
                         let o = min(q.x1, p.x1) - max(q.x0, p.x0)
@@ -93,9 +85,25 @@ public enum ReceiptReader {
                 }
             }
             if last { break }
-            y += step
+            y = n == 0 ? max(box.minY, end - tile * 0.3) : y + step
+            n += 1
         }
+        return all
+    }
+
+    /// Three separate readings. The app only trusts prices that add up to the printed total.
+    public static func read(_ input: CGImage) -> [[[String: Any]]] {
+        let cg = level(input), W = CGFloat(cg.width), H = CGFloat(cg.height)
+        let k0 = min(1, 3000 / max(W, H)), first = pieces(k0 < 1 ? resize(cg, k0) : cg, 0, 0, k0, true, true)
+        guard !first.isEmpty else { return [] }
+        let xs = first.map(\.x0).sorted(), xe = first.map(\.x1).sorted(), ys = first.map(\.y).sorted()
+        let hs = first.map(\.h).sorted(), lh = hs[hs.count / 2]
+        let x0 = max(0, xs[xs.count / 50] - 3 * lh), x1 = min(W, xe[xe.count - 1 - xe.count / 50] + 3 * lh)
+        let y0 = max(0, ys[0] - 3 * lh), y1 = min(H, ys[ys.count - 1] + 3 * lh)
+        let box = CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0)
         func n(_ v: CGFloat) -> Double { (Double(v) * 10).rounded() / 10 }
-        return all.sorted { $0.y < $1.y }.map { ["s": $0.s, "x0": n($0.x0), "x1": n($0.x1), "y": n($0.y), "h": n($0.h), "yl": n($0.yl), "yr": n($0.yr)] }
+        return [first, tiles(cg, box, lh, 45, 1), tiles(cg, box, lh, 32, 0.6)].map { a in
+            a.sorted { $0.y < $1.y }.map { ["s": $0.s, "x0": n($0.x0), "x1": n($0.x1), "y": n($0.y), "h": n($0.h), "yl": n($0.yl), "yr": n($0.yr)] }
+        }
     }
 }
