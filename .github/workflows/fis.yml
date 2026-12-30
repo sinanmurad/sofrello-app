@@ -7,11 +7,12 @@ permissions:
 jobs:
   oku:
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy: { matrix: { n: [0, 1, 2, 3, 4] } }
     defaults: { run: { working-directory: fistest } }
     steps:
       - uses: actions/checkout@v5
       - run: |
           python3 -m venv v && v/bin/pip install -q pillow pypdfium2; mkdir -p src
           v/bin/python hazir.py; ls t | wc -l
-          swiftc -O main.swift ../ocr/ReceiptReader.swift -o ocr && ./ocr t/*.jpg
+          swiftc -O main.swift ../ocr/ReceiptReader.swift -o ocr && date && ./ocr $(ls t/*.jpg | awk 'NR%5==${{ matrix.n }}') && date
