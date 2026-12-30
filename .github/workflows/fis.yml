@@ -7,21 +7,11 @@ permissions:
 jobs:
   oku:
     runs-on: macos-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults: { run: { working-directory: fistest } }
     steps:
       - uses: actions/checkout@v5
       - run: |
-          python3 -m venv v && v/bin/pip install -q pillow; mkdir -p img src t
-          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/IchinnorovTuguldur/receipt-reader src/a
-          for x in fredmeyer3_closeup fredmeyer4_closeup; do git -C src/a show HEAD:MobileApp/src/receipts/$x.JPG > img/$x.JPG; done
-          v/bin/python - <<'P'
-          from PIL import Image,ImageOps
-          for n in ('fredmeyer3_closeup','fredmeyer4_closeup'):
-              i=ImageOps.exif_transpose(Image.open(f'img/{n}.JPG')).convert('RGB')
-              for r in (0,90,270):
-                  o=i.rotate(r,expand=True);o.save(f't/{n}_{r}_tam.jpg',quality=95);h=o.height
-                  for k in range(4):
-                      a=int(h*k*.22);c=o.crop((0,a,o.width,min(h,a+int(h*.34))));c.resize((c.width*3//2,c.height*3//2)).save(f't/{n}_{r}_p{k}.jpg',quality=95)
-          P
-          swiftc -O ocr.swift -o ocr && ./ocr t/*.jpg
+          python3 -m venv v && v/bin/pip install -q pillow pypdfium2; mkdir -p src
+          v/bin/python hazir.py; ls t | wc -l
+          swiftc -O main.swift ../ocr/ReceiptReader.swift -o ocr && ./ocr t/*.jpg
