@@ -1,0 +1,60 @@
+# Yalnizca elle ya da `derle` / `testflight` dalina gonderilince calisir (Mac dakikasi).
+#   derle      : anahtarsiz deneme derlemesi
+#   testflight : derler, imzalar, App Store Connect'e yukler
+# testflight icin bir kez: Settings > Secrets and variables > Actions
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8
+name: iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [derle, testflight]
+permissions:
+  contents: read
+concurrency:
+  group: ios
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      RELEASE: "1"
+      RC_IOS_KEY: "appl_JewJBPJCHiXFKDNoitUOLGDuxBN"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build && npx cap sync ios
+      - name: Derle
+        run: |
+          set -o pipefail
+          V=$(node -p "require('./package.json').version")
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/Sofrello.xcarchive \
+            MARKETING_VERSION="$V" CURRENT_PROJECT_VERSION="$(($(date +%s) / 60))" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive | tail -40
+      - name: Kontrol
+        run: |
+          A=build/Sofrello.xcarchive/Products/Applications/App.app
+          test -f "$A/PrivacyInfo.xcprivacy"; test -f "$A/public/app.js"
+          if grep -rIlE 'gsk_[A-Za-z0-9]{20,}|sk_[A-Za-z0-9]{20,}|BEGIN (RSA |EC )?PRIVATE KEY' "$A"; then exit 1; fi
+      - name: Imzala ve yukle
+        if: github.ref_name == 'testflight'
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
+          trap 'rm -f "$RUNNER_TEMP/key.p8"' EXIT
+          P="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$P"
+          plutil -insert method -string app-store-connect "$P"
+          plutil -insert destination -string upload "$P"
+          plutil -insert signingStyle -string automatic "$P"
+          plutil -insert teamID -string F844P9C24K "$P"
+          xcodebuild -exportArchive -archivePath build/Sofrello.xcarchive -exportOptionsPlist "$P" \
+            -exportPath build/export -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
