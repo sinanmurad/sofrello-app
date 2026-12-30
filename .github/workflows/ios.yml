@@ -2,7 +2,7 @@
 #   derle      : anahtarsiz deneme derlemesi
 #   testflight : derler, imzalar, App Store Connect'e yukler
 # testflight icin bir kez: Settings > Secrets and variables > Actions
-#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8
+#   Secret: ASC_KEY_P8   Variables: ASC_KEY_ID, ASC_ISSUER_ID
 name: iOS
 on:
   workflow_dispatch:
@@ -42,8 +42,8 @@ jobs:
       - name: Imzala ve yukle
         if: github.ref_name == 'testflight'
         env:
-          KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
           KEY: ${{ secrets.ASC_KEY_P8 }}
         run: |
           umask 077
