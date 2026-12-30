@@ -43,7 +43,7 @@ Group: Sofrello · Reference: Sofrello Monthly · Product ID: sofrello_monthly �
 Display name: Sofrello Monthly · Description: Recipes and shopping lists
 
 # App Review notes
-No account is needed. Tap "Plan my week" to see five dinners and the estimated total. Tap "Open recipes and shopping list" to see the subscription. Restore is on the same screen and in Settings (top right of the Budget screen). Recipes are from a US government publication (NHLBI, NIH), credited in the app. Prices are estimates from BLS and USDA averages, labeled as estimates.
+No account is needed. Tap "Plan my week" to see five dinners and the estimated total. Tap "Open recipes and shopping list" to see the subscription. Restore is on the same screen and in Settings (top right of the Budget screen). Recipes are from a US government publication (NHLBI, NIH), credited in the app. Prices are estimates from BLS and USDA averages, labeled as estimates. Receipt photos are read on the device with Apple Vision; nothing is uploaded. It needs an active subscription.
 
 # App Privacy answers
-Purchase History: collected, App Functionality, not linked, no tracking. (With photo reading on, add Photos: App Functionality, not linked.)
+Purchase History: collected, App Functionality, not linked, no tracking. Receipt photos are read on the device and never sent, so Photos is not collected.
