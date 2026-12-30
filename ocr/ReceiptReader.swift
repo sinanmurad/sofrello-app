@@ -94,7 +94,11 @@ public enum ReceiptReader {
     /// Three separate readings. The app only trusts prices that add up to the printed total.
     public static func read(_ input: CGImage) -> [[[String: Any]]] {
         let cg = level(input), W = CGFloat(cg.width), H = CGFloat(cg.height)
-        let k0 = min(1, 3000 / max(W, H)), first = pieces(k0 < 1 ? resize(cg, k0) : cg, 0, 0, k0, true, true)
+        var first: [Piece] = []
+        for m in [3000, 2400, 1800] as [CGFloat] where first.count < 5 {
+            let k0 = min(1, m / max(W, H))
+            first = pieces(k0 < 1 ? resize(cg, k0) : cg, 0, 0, k0, true, true)
+        }
         guard !first.isEmpty else { return [] }
         let xs = first.map(\.x0).sorted(), xe = first.map(\.x1).sorted(), ys = first.map(\.y).sorted()
         let hs = first.map(\.h).sorted(), lh = hs[hs.count / 2]

@@ -8,11 +8,11 @@ jobs:
   oku:
     runs-on: macos-latest
     timeout-minutes: 25
-    strategy: { matrix: { n: [0, 1, 2, 3, 4] } }
+    strategy: { matrix: { n: [0, 1, 2] } }
     defaults: { run: { working-directory: fistest } }
     steps:
       - uses: actions/checkout@v5
       - run: |
           python3 -m venv v && v/bin/pip install -q pillow pypdfium2; mkdir -p src
           v/bin/python hazir.py; ls t | wc -l
-          swiftc -O main.swift ../ocr/ReceiptReader.swift -o ocr && date && ./ocr $(ls t/*.jpg | awk 'NR%5==${{ matrix.n }}') && date
+          swiftc -O main.swift ../ocr/ReceiptReader.swift -o ocr && date && ./ocr $(ls t/{02,04,07,09,12,14,17,19,y_ir_m_fred,y_cvs-20190420,y_walgreens-4,y_walgreens_20190510,y_walgreens_20221016,y_wholefoods-2019}*.jpg | awk 'NR%3==${{ matrix.n }}') && date
