@@ -8,7 +8,7 @@ import * as pay from './pay.js';
 import {readPhoto,SAY} from './photo.js';
 import {restore,save,flush,erase} from './save.js';
 const $=i=>document.getElementById(i);let file=null;
-export function draw(top){$('m').innerHTML=V[S.tab]();const n=$('n');n.hidden=['Set','Pay','More'].includes(S.tab)||S.tab=='List'&&!S.full;n.firstChild.innerHTML=[['Week','Week'],['List','List'],['Receipts','Receipts'],['Set','Budget']].map(([k,t])=>`<button data-t="${k}"${k==S.tab?' aria-current="page"':''}>${t}</button>`).join('');if(top)scrollTo(0,0);save()}
+export function draw(top){$('m').innerHTML=V[S.tab]();const n=$('n');n.hidden=['Pay','More'].includes(S.tab)||S.tab=='Set'&&!S.go||S.tab=='List'&&!S.full;n.firstChild.innerHTML=[['Week','Week'],['List','List'],['Receipts','Receipts'],['Set','Budget']].map(([k,t])=>`<button data-t="${k}"${k==S.tab?' aria-current="page"':''}>${t}</button>`).join('');if(top)scrollTo(0,0);save()}
 function swap(x){const o=allowed().filter(i=>!S.pick.includes(i)&&!S.seen.includes(i)).map(i=>S.pick.map(z=>z==x?i:z)).filter(a=>band(a)[1]<=S.b).sort((a,b)=>score(b,cost(b))-score(a,cost(a)));if(!o.length){S.msg=S.seen.length?'You have seen every dinner that fits. Starting over.':'No other dinner fits this budget.';S.seen=[];return draw()}S.seen=[...S.seen,x];S.pick=o[0];draw()}
 async function photo(){S.ask=false;S.err='';S.rd=true;draw(1);try{S.cf=await readPhoto(file)}catch(e){S.cf=null;S.err=SAY[e]||SAY.other}file=null;S.rd=false;if(S.tab=='Receipts')draw(1)}
 async function purchase(fn,say){if(S.busy)return;S.busy=true;S.note='';draw();const r=await fn();S.busy=false;if(r=='ok'){S.note='';S.tab=S.tab=='More'?'More':'Week';if(S.tab=='More')S.note='Your subscription is active.';return draw(1)}S.note=say[r]||'';draw()}
