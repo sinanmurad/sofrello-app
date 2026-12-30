@@ -4,7 +4,7 @@ KEY=os.environ['GROQ_API_KEY'].strip();MODEL=os.environ.get('MODEL','qwen/qwen3.
 use=[0,0,0];errs=[];secs=[]
 def ask(src,q,imgs):
     c=[{'type':'text','text':q}]+[{'type':'image_url','image_url':{'url':u}} for u in imgs]
-    b={'model':MODEL,'temperature':0,'max_completion_tokens':8000,'response_format':{'type':'json_object'},'reasoning_effort':EFF,'messages':[{'role':'user','content':c if imgs else q}]}
+    b={'model':MODEL,'temperature':0,'max_completion_tokens':16000,'reasoning_format':'hidden','response_format':{'type':'json_object'},'reasoning_effort':EFF,'messages':[{'role':'user','content':c if imgs else q}]}
     for k in range(14):
         r=urllib.request.Request('https://api.groq.com/openai/v1/chat/completions',json.dumps(b).encode(),{'Authorization':'Bearer '+KEY,'content-type':'application/json','user-agent':'sofrello-test'})
         try:
