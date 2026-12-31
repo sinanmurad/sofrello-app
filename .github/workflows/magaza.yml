@@ -1,0 +1,19 @@
+# App Store sayfasi: `magaza` dalina gonderilince tool/ icindeki betigi calistirir.
+name: Magaza
+on:
+  push:
+    branches: [magaza]
+permissions:
+  contents: read
+jobs:
+  is:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q pyjwt cryptography
+      - run: python3 $(cat tool/calistir)
+        env:
+          KEY_ID: ${{ vars.ASC_KEY_ID }}
+          ISSUER: ${{ vars.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_KEY_P8 }}
