@@ -6,3 +6,5 @@ www
 *.p8
 *.p12
 *.mobileprovision
+store/apple/*.mp4
+store/apple/*.png
