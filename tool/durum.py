@@ -21,4 +21,8 @@ x=api("GET",f"/v1/appPriceSchedules/{APP}/manualPrices?include=appPricePoint",qu
 v=api('GET',f'/v2/apps/{APP}/appAvailabilityV2',quiet=True);v=v if 'data' in v else api('GET',f'/v1/apps/{APP}/appAvailabilityV2');print('ULKE',(v.get('data') or {}).get('attributes'))
 if v.get('data'):
     t=api('GET',f"/v2/appAvailabilities/{v['data']['id']}/territoryAvailabilities?limit=200&include=territory");print('  acik',sum(x['attributes']['available'] for x in t.get('data',[])),'/',len(t.get('data',[])))
+for i in api('GET',f'/v1/apps/{APP}/appInfos').get('data',[]):print('YAS SONUC',i['attributes'])
+x=api('GET','/v1/subscriptions/6853870479/appStoreReviewScreenshot',quiet=True).get('data');print('abonelik resmi',x and x['attributes'].get('assetDeliveryState'))
+L='7b804fb9-ea83-45a2-8ffd-6a80a8f4c8a2'
+for q in api('GET',f'/v1/appStoreVersionLocalizations/{L}/appScreenshotSets').get('data',[]):print('resimler',[(z['attributes']['fileName'],z['attributes']['assetDeliveryState']['state'],z['attributes']['assetDeliveryState'].get('errors')) for z in api('GET',f"/v1/appScreenshotSets/{q['id']}/appScreenshots")['data']])
 print('GONDERIM',[at(x,'state','platform') for x in api('GET',f'/v1/reviewSubmissions?filter[app]={APP}').get('data',[])])

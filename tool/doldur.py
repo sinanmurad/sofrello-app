@@ -33,6 +33,4 @@ st=api('GET',f'/v1/appStoreVersionLocalizations/{L}/appScreenshotSets')['data']
 sid=st[0]['id'] if st else api('POST','/v1/appScreenshotSets',{'data':{'type':'appScreenshotSets','attributes':{'screenshotDisplayType':'APP_IPHONE_67'},'relationships':{'appStoreVersionLocalization':{'data':{'type':'appStoreVersionLocalizations','id':L}}}}})['data']['id']
 for x in api('GET',f'/v1/appScreenshotSets/{sid}/appScreenshots')['data']:api('DELETE',f"/v1/appScreenshots/{x['id']}")
 for n in range(1,6):yukle('appScreenshots',{'appScreenshotSet':{'data':{'type':'appScreenshotSets','id':sid}}},f'store/shots/{n}.png')
-# yalniz ABD
-z=api('POST','/v2/appAvailabilities',{'data':{'type':'appAvailabilities','attributes':{'availableInNewTerritories':False},'relationships':{'app':{'data':{'type':'apps','id':APP}},'territoryAvailabilities':{'data':[{'type':'territoryAvailabilities','id':'${us}'}]}}},'included':[{'type':'territoryAvailabilities','id':'${us}','attributes':{'available':True},'relationships':{'territory':{'data':{'type':'territories','id':'USA'}}}}]});print('ABD',z.get('hata') or 'acik')
 print('---');import durum
