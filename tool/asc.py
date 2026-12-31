@@ -10,5 +10,5 @@ def api(m,p,b=None,quiet=False):
         x=e.read().decode()
         try:x=[(i.get('code'),i.get('detail'),(i.get('source') or {}).get('pointer'),i.get('meta')) for i in json.loads(x)['errors']]
         except Exception:x=x[:300]
-        if not quiet:print('HATA',m,p.replace(B,'')[:110],e.code,str(x)[:900])
+        if not quiet:print('HATA',m,p.replace(B,'')[:110],e.code,str(x)[:2500])
         return {'hata':e.code}
