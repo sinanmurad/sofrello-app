@@ -9,4 +9,5 @@
 - [x] Fis telefonda okunur (Apple Vision), sunucu ve anahtar yok; 20 fis: 19 tam dogru, 0 yanlis onay (31 Aralik)
 - [x] Tarifler kamu mali, NIH izni gerekmez; s.119 ve s.121 kitapla ayni, uygulamada kullanilmiyor
 - [x] TestFlight'ta satin alma ve fis denemesi (smd, iPhone, 31 Aralik)
-- [ ] Magaza sayfasi tamam, incelemeye gonder
+- [x] Magaza sayfasi tamam, surum + grup + abonelik incelemeye gonderildi (31 Aralik 12:15), yayin elle
+- [ ] Onay gelince yayina al; 30 gun sonra 300 goruntuleme ve 6 abone kontrolu
