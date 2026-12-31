@@ -17,7 +17,7 @@ for g in api('GET',f'/v1/apps/{APP}/subscriptionGroups').get('data',[]):
     for s in api('GET',f"/v1/subscriptionGroups/{g['id']}/subscriptions").get('data',[]):
         print('  ABONE',s['id'],at(s,'productId','state','reviewNote','familySharable'),'resim',bool(api('GET',f"/v1/subscriptions/{s['id']}/appStoreReviewScreenshot",quiet=True).get('data')))
 for b in api('GET',f'/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=5').get('data',[]):print('BUILD',b['id'],at(b,'version','processingState','uploadedDate','usesNonExemptEncryption'))
-print('FIYAT',bool(api('GET',f'/v1/apps/{APP}/appPriceSchedule',quiet=True).get('data')))
+x=api("GET",f"/v1/appPriceSchedules/{APP}/manualPrices?include=appPricePoint",quiet=True);print("FIYAT",[i["attributes"].get("customerPrice") for i in x.get("included",[])])
 v=api('GET',f'/v2/apps/{APP}/appAvailabilityV2',quiet=True);v=v if 'data' in v else api('GET',f'/v1/apps/{APP}/appAvailabilityV2');print('ULKE',(v.get('data') or {}).get('attributes'))
 if v.get('data'):
     t=api('GET',f"/v2/appAvailabilities/{v['data']['id']}/territoryAvailabilities?limit=200&include=territory");print('  acik',sum(x['attributes']['available'] for x in t.get('data',[])),'/',len(t.get('data',[])))

@@ -11,7 +11,7 @@
 **Description:**
 Tell Sofrello what you can spend on dinner this week. It picks five dinners that fit and shows what they should cost at the store you choose.
 
-You see the dinners and the total for free. The subscription opens the recipes and the shopping list.
+You see the dinners and the total for free. The subscription opens the recipes, the shopping list and receipt photos.
 
 WHAT YOU GET
 • Five weeknight dinners for 1 to 8 people
@@ -22,13 +22,13 @@ WHAT YOU GET
 • Take food you already have off the total
 
 HONEST ABOUT PRICES
-Prices start as estimates from US government averages, so you see a range. Add prices from your own receipt or the shelf and Sofrello uses those instead. Real prices are yellow, estimates have a ~. Prices are not live store prices, and Sofrello is not connected to any store.
+Prices start as estimates from US government averages, so you see a range. Take a photo of your grocery receipt, check the prices it read, and Sofrello uses those instead. You can also type a price from the shelf. Real prices are yellow, estimates have a ~. Prices are not live store prices, and Sofrello is not connected to any store.
 
 REAL RECIPES
-Recipes come from Keep the Beat™ Recipes: Deliciously Healthy Dinners by the National Heart, Lung, and Blood Institute, which does not endorse this app. No recipe is written by AI.
+Recipes for healthy everyday dinners, from a cookbook published by the National Heart, Lung, and Blood Institute, which does not endorse this app. No recipe is written by AI.
 
 PRIVATE
-No account, no ads, no tracking. Your budget, foods and prices stay on your phone.
+No account, no ads, no tracking. Your budget, foods and prices stay on your phone. Receipt photos are read on the phone and never sent.
 
 SUBSCRIPTION
 Sofrello is $7.99 a month in the US. There is no free trial. Payment is charged to your Apple account and renews every month unless you cancel at least 24 hours before the month ends. Cancel in your Apple account settings.

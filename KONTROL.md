@@ -7,5 +7,6 @@
 - [x] Ilk iPhone derlemesi (GitHub, imzasiz, 30.12.2026)
 - [x] RevenueCat projesi, uygulama ve acik anahtar; App Store aboneligi sofrello_monthly, 7,99 dolar, yalniz ABD
 - [x] Fis telefonda okunur (Apple Vision), sunucu ve anahtar yok; 20 fis: 19 tam dogru, 0 yanlis onay (31 Aralik)
-- [ ] NIH kullanim onayi; tarif s.119 ve s.121'deki 2 malzeme satiri
-- [ ] TestFlight'ta satin alma denemesi, sonra inceleme
+- [x] Tarifler kamu mali, NIH izni gerekmez; s.119 ve s.121 kitapla ayni, uygulamada kullanilmiyor
+- [x] TestFlight'ta satin alma ve fis denemesi (smd, iPhone, 31 Aralik)
+- [ ] Magaza sayfasi tamam, incelemeye gonder
