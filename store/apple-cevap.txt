@@ -1,7 +1,7 @@
 Thank you for the review. Here is the information you asked for.
 
 1. SCREEN RECORDING
-Attached. It was captured on an iPhone 13 and starts with launching the app. It shows the plan, the subscription purchase, a recipe, the shopping list and reading a receipt. The app has no accounts, no login and no user-generated content.
+Attached. It was captured on an iPhone 13. It shows opening the app, planning a week, reading a receipt, the shopping list, a recipe and Settings with Restore. The subscription was already active on this test device, so the purchase steps are in separate screenshots from the same iPhone. The app has no accounts, no login and no user-generated content.
 
 2. PURPOSE AND AUDIENCE
 Sofrello is for households in the United States that cook at home and watch their grocery budget. The problem: people pick dinners first and learn the cost at the checkout. Sofrello plans five dinners for the week that fit a budget the user sets, and shows an estimated cost before shopping. The user can replace the estimates with prices from their own receipt or the store shelf.
