@@ -1,0 +1,30 @@
+Thank you for the review. Here is the information you asked for.
+
+1. SCREEN RECORDING
+Attached. It was captured on an iPhone 13 and starts with launching the app. It shows the plan, the subscription purchase, a recipe, the shopping list and reading a receipt. The app has no accounts, no login and no user-generated content.
+
+2. PURPOSE AND AUDIENCE
+Sofrello is for households in the United States that cook at home and watch their grocery budget. The problem: people pick dinners first and learn the cost at the checkout. Sofrello plans five dinners for the week that fit a budget the user sets, and shows an estimated cost before shopping. The user can replace the estimates with prices from their own receipt or the store shelf.
+
+3. HOW TO USE THE APP
+No login is needed.
+- On the first screen, set the budget and number of people, then tap "Plan my week". The five dinners and the estimated total are free to see.
+- Tap "Open recipes and shopping list" to see the subscription. After subscribing, tap a dinner to open its recipe, or open the List tab.
+- Open the Receipts tab, tap "Take or choose a photo", and choose a receipt. Check the prices, then tap "Save ticked prices".
+- Restore Purchases, subscription management, Terms and Privacy are in Settings, at the top right of the Budget screen.
+Sample receipt to use: https://sinanmurad.github.io/sofrello/sample-receipt.png
+
+4. EXTERNAL SERVICES
+- Apple In-App Purchase for payment, and RevenueCat to check the subscription status.
+- Apple Vision reads the receipt on the device. The photo is never uploaded.
+- Price estimates come from published U.S. Bureau of Labor Statistics and U.S. Department of Agriculture averages. They are stored inside the app.
+- The app uses no AI service, no login service and no advertising or analytics SDK.
+
+5. REGIONAL DIFFERENCES
+The app is offered only in the United States, in English. It works the same way for every user.
+
+6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
+The app is not in a regulated industry and gives no medical advice. The recipes come from "Keep the Beat Recipes: Deliciously Healthy Dinners", published by the National Heart, Lung, and Blood Institute (NHLBI), part of the U.S. National Institutes of Health. It is a U.S. government work in the public domain. The app credits NHLBI and states that NHLBI does not endorse the app.
+
+7. IN-APP PURCHASE
+One auto-renewable subscription: Sofrello Monthly, $7.99 per month, no free trial. It opens the full recipes, the shopping list with prices, and receipt reading. It can be cancelled at any time in the Apple account settings.
