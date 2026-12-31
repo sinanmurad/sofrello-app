@@ -10,4 +10,4 @@
 - [x] Tarifler kamu mali, NIH izni gerekmez; s.119 ve s.121 kitapla ayni, uygulamada kullanilmiyor
 - [x] TestFlight'ta satin alma ve fis denemesi (smd, iPhone, 31 Aralik)
 - [x] Magaza sayfasi tamam, surum + grup + abonelik incelemeye gonderildi (31 Aralik 12:15), yayin elle
-- [ ] Onay gelince yayina al; 30 gun sonra 300 goruntuleme ve 6 abone kontrolu
+- [ ] Onay gelince ONCE depoyu gizli yap, sonra yayina al; 30 gun sonra 300 goruntuleme ve 6 abone kontrolu
