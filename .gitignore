@@ -8,3 +8,4 @@ www
 *.mobileprovision
 store/apple/*.mp4
 store/apple/*.png
+__pycache__/
